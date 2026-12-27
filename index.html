@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#10100f"><meta name="apple-mobile-web-app-capable" content="yes"><title>Brennende Lunte · Rummy Timer</title><link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+<main id="setup" class="screen setup">
+  <div class="setup-inner">
+    <header class="brand"><div class="brand-icon" aria-hidden="true"> <svg viewBox="0 0 64 64" fill="none"><path d="M34 4c5 14-7 17-2 28 7-5 8-11 9-16 13 13 17 21 13 31C50 58 38 62 29 60 15 57 7 47 10 35c2-10 9-16 17-22-2 10 1 13 3 15 0-9 5-15 4-24Z" fill="#ff7534"/><path d="M34 36c0 8-8 9-6 15 2 6 11 8 15 2 3-5-3-12-9-17Z" fill="#ffcc68"/></svg></div><p class="eyebrow">RUMMY · SPIELTIMER</p><h1>Brennende<br>Lunte<span>.</span></h1></header>
+    <div class="settings">
+      <div class="setting"><label for="players">Spieleranzahl</label><div class="stepper"><button data-step="players" data-delta="-1" aria-label="Weniger Spieler">−</button><input id="players" type="number" min="2" max="12" step="1" value="4" inputmode="numeric"><button data-step="players" data-delta="1" aria-label="Mehr Spieler">+</button></div></div>
+      <div class="names-setting"><label class="names-label" for="playerName1">Spielernamen</label><div id="nameFields" class="name-fields"></div></div>
+      <div class="setting"><label for="initial">Zeit pro Zug <small>in Sekunden</small></label><div class="stepper"><button data-step="initial" data-delta="-10" aria-label="Zehn Sekunden weniger">−</button><input id="initial" type="number" min="10" max="600" step="1" value="60" inputmode="numeric"><button data-step="initial" data-delta="10" aria-label="Zehn Sekunden mehr">+</button></div></div>
+    </div>
+    <button id="start" class="primary">Spiel starten <span aria-hidden="true">▶</span></button>
+    <button id="soundTest" class="sound-test" type="button">♪ &nbsp; Ton testen</button><p id="soundHint" class="sound-hint" aria-live="polite"></p>
+    <p class="hint">Tippen zum Spielerwechsel. „Raus“ kürzt die Lunte für alle um 10 Sekunden und wechselt direkt zum nächsten Spieler.</p>
+  </div>
+</main>
+<main id="game" class="screen game" hidden>
+  <header class="game-header"><div class="mini-brand"><span class="brand-spark">✦</span> Brennende Lunte</div><div class="header-controls"><button id="soundReset" class="quiet sound-reset" aria-label="Ton neu starten">♪ Ton</button><button id="quit" class="quiet" aria-label="Spiel beenden">Beenden</button></div></header>
+  <div id="turn" class="turn-area" role="button" tabindex="0" aria-label="Zum nächsten Spieler wechseln">
+    <div class="player-block"><div id="turnLabel" class="eyebrow">AM ZUG</div><h2 id="activePlayer">Spieler 1</h2><div id="playersDots" class="players-dots" aria-hidden="true"></div></div>
+    <div class="clock-block"><div id="clock" class="clock" aria-live="off">01:00</div><div id="status" class="status" aria-live="polite">NOCH ZEIT</div><div class="fuse-track" aria-hidden="true"><div id="fuse" class="fuse"><span></span></div></div><p id="tapHint" class="tap-hint">Bildschirm antippen · nächster Spieler</p></div>
+    <div class="turn-meta"><span>Nächster: <strong id="nextPlayer">Spieler 2</strong></span><span>Pro Zug: <strong id="limit">60 s</strong></span></div>
+  </div>
+  <footer class="game-footer"><div class="action-buttons"><button id="reduce" class="reduce"><span><span class="label">Raus</span><span class="sub">Zeit für alle kürzen</span></span><span id="reduceAmount" class="penalty">−10 s</span></button><button id="rummy" class="reduce rummy"><span><span class="label">Rummy</span><span class="sub">Spieler fertig</span></span><span class="finish-icon" aria-hidden="true">✓</span></button></div><div id="notice" class="notice" aria-live="polite"></div></footer>
+</main>
+<dialog id="endDialog"><form method="dialog"><h2>Spiel beenden?</h2><p>Die aktuelle Runde geht verloren.</p><div class="dialog-actions"><button value="cancel" class="quiet">Weiterspielen</button><button value="end" class="primary">Beenden</button></div></form></dialog>
+<audio id="countdownAudio" preload="auto" playsinline></audio>
+<script src="app.js?v=7"></script>
+</body></html>
